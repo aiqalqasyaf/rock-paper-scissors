@@ -12,3 +12,13 @@ function getComputerChoice() {
 
   return computerChoice;
 }
+
+function getUserChoice() {
+  let userChoice = prompt("Enter rock, paper or scissors:");
+
+  return userChoice;
+}
+
+let userSelection = getUserChoice();
+
+console.log(userSelection);
