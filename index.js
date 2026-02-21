@@ -29,11 +29,11 @@ function playRound(userSelection, computerSelection) {
   } else if (userSelection === "rock" && computerSelection === "scissors") {
     return "user";
   } else if (userSelection === "rock" && computerSelection === "paper") {
-    return "user";
+    return "computer";
   } else if (userSelection === "paper" && computerSelection === "scissors") {
     return "computer";
   } else if (userSelection === "paper" && computerSelection === "rock") {
-    return "computer";
+    return "user";
   } else if (userSelection === "scissors" && computerSelection === "rock") {
     return "computer";
   } else if (userSelection === "scissors" && computerSelection === "paper") {
