@@ -23,35 +23,54 @@ function playRound(userSelection, computerSelection) {
   userSelection = userSelection.toLowerCase();
 
   console.log(`User: ${userSelection} Opponent: ${computerSelection}`);
-  if (userSelection === computerSelection) {
-    console.log("Its a tie!");
-  } else if (userSelection === "rock" && computerSelection === "scissors") {
-    console.log("You won!");
-    userScore++;
-  } else if (userSelection === "rock" && computerSelection === "paper") {
-    console.log("You won!");
-    userScore++;
-  } else if (userSelection === "paper" && computerSelection === "scissors") {
-    console.log("You lost!");
-    computerScore++;
-  } else if (userSelection === "paper" && computerSelection === "rock") {
-    console.log("You lost!");
-    computerScore++;
-  } else if (userSelection === "scissors" && computerSelection === "rock") {
-    console.log("You lost!");
-    computerScore++;
-  } else if (userSelection === "scissors" && computerSelection === "paper") {
-    console.log("You won!");
-    userScore++;
-  }
 
-  console.log(`Current Score: You - ${userScore} Opponent - ${computerScore}`);
+  if (userSelection === computerSelection) {
+    return "tie";
+  } else if (userSelection === "rock" && computerSelection === "scissors") {
+    return "user";
+  } else if (userSelection === "rock" && computerSelection === "paper") {
+    return "user";
+  } else if (userSelection === "paper" && computerSelection === "scissors") {
+    return "computer";
+  } else if (userSelection === "paper" && computerSelection === "rock") {
+    return "computer";
+  } else if (userSelection === "scissors" && computerSelection === "rock") {
+    return "computer";
+  } else if (userSelection === "scissors" && computerSelection === "paper") {
+    return "user";
+  }
 }
 
-let userScore = 0;
-let computerScore = 0;
+function playGame() {
+  let userScore = 0;
+  let computerScore = 0;
 
-let userSelection = getUserChoice();
-let computerSelection = getComputerChoice();
+  for (let i = 0; i < 5; i++) {
+    let userSelection = getUserChoice();
+    let computerSelection = getComputerChoice();
 
-playRound(userSelection, computerSelection);
+    console.log(`Round ${i + 1}`);
+
+    let result = playRound(userSelection, computerSelection);
+
+    if (result === "user") {
+      userScore++;
+    } else if (result === "computer") {
+      computerScore++;
+    }
+
+    console.log(
+      `Current Score: You - ${userScore} Opponent - ${computerScore}`,
+    );
+  }
+
+  console.log(`Final Score: User: ${userScore} Opponent: ${computerScore} `);
+
+  if (userScore > computerScore) {
+    console.log("You won!");
+  } else {
+    console.log("You lost!");
+  }
+}
+
+playGame();
